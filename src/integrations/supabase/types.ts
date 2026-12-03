@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.15"
+    PostgrestVersion: "14.18"
   }
   public: {
     Tables: {
@@ -26,6 +26,7 @@ export type Database = {
           started_at: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string | null
           duration_ms?: number | null
@@ -70,6 +71,7 @@ export type Database = {
           new_value: Json | null
           old_value: Json | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           actor?: string
@@ -115,6 +117,7 @@ export type Database = {
           reviewed_at: string | null
           status: Database["public"]["Enums"]["review_status"]
         }
+        ComputedFields: never
         Insert: {
           appointment_at?: string | null
           comments?: string | null
@@ -168,6 +171,7 @@ export type Database = {
           status: Database["public"]["Enums"]["record_status"]
           years_experience: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           hospital_id: string
@@ -210,6 +214,7 @@ export type Database = {
           origin_terminal: string
           status: Database["public"]["Enums"]["record_status"]
         }
+        ComputedFields: never
         Insert: {
           destination_terminal: string
           estimated_cost_sgd: number
@@ -246,6 +251,7 @@ export type Database = {
           valid_from: string
           valid_until: string | null
         }
+        ComputedFields: never
         Insert: {
           currency?: string
           diagnostics_sgd?: number
@@ -307,6 +313,7 @@ export type Database = {
           status: Database["public"]["Enums"]["record_status"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           accreditation?: string
           address: string
@@ -346,6 +353,7 @@ export type Database = {
           rating: number
           status: Database["public"]["Enums"]["record_status"]
         }
+        ComputedFields: never
         Insert: {
           address?: string
           distance_to_hospital_km?: number
@@ -396,6 +404,7 @@ export type Database = {
           treatment_cost_sgd: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           currency?: string
@@ -487,6 +496,7 @@ export type Database = {
           title: string
           type: string
         }
+        ComputedFields: never
         Insert: {
           day_number?: number
           description?: string
@@ -524,7 +534,7 @@ export type Database = {
       medical_requests: {
         Row: {
           ai_confidence: number | null
-          ai_request: Json
+          ai_request: NonNullable<Json>
           channel: Database["public"]["Enums"]["channel"]
           created_at: string
           hospital_id: string | null
@@ -546,9 +556,10 @@ export type Database = {
           treatment_id: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           ai_confidence?: number | null
-          ai_request?: Json
+          ai_request?: NonNullable<Json>
           channel?: Database["public"]["Enums"]["channel"]
           created_at?: string
           hospital_id?: string | null
@@ -572,7 +583,7 @@ export type Database = {
         }
         Update: {
           ai_confidence?: number | null
-          ai_request?: Json
+          ai_request?: NonNullable<Json>
           channel?: Database["public"]["Enums"]["channel"]
           created_at?: string
           hospital_id?: string | null
@@ -632,6 +643,7 @@ export type Database = {
           structured_data: Json | null
           suggested: boolean
         }
+        ComputedFields: never
         Insert: {
           channel: Database["public"]["Enums"]["channel"]
           delivery_status?: string
@@ -690,6 +702,7 @@ export type Database = {
           updated_at: string
           whatsapp_id: string | null
         }
+        ComputedFields: never
         Insert: {
           country?: string
           created_at?: string
@@ -734,6 +747,7 @@ export type Database = {
           status: Database["public"]["Enums"]["quote_status"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           approved_at?: string | null
           created_at?: string
@@ -783,6 +797,7 @@ export type Database = {
           status: Database["public"]["Enums"]["record_status"]
           treatment_id: string
         }
+        ComputedFields: never
         Insert: {
           benchmark_accommodation_sgd?: number
           benchmark_average_sgd: number
@@ -828,6 +843,7 @@ export type Database = {
           status: Database["public"]["Enums"]["record_status"]
           type: string
         }
+        ComputedFields: never
         Insert: {
           destination: string
           estimated_cost_sgd: number
@@ -861,6 +877,7 @@ export type Database = {
           name: string
           recovery_days: number
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           category: string
@@ -891,6 +908,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           hospital_id?: string | null
@@ -922,25 +940,26 @@ export type Database = {
           itinerary_id: string | null
           medical_request_id: string | null
           patient_id: string | null
-          selections: Json
-          slots: Json
+          selections: NonNullable<Json>
+          slots: NonNullable<Json>
           stage: string
           token: string
-          transcript: Json
+          transcript: NonNullable<Json>
           updated_at: string
           visitor_name: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
           itinerary_id?: string | null
           medical_request_id?: string | null
           patient_id?: string | null
-          selections?: Json
-          slots?: Json
+          selections?: NonNullable<Json>
+          slots?: NonNullable<Json>
           stage?: string
           token?: string
-          transcript?: Json
+          transcript?: NonNullable<Json>
           updated_at?: string
           visitor_name?: string | null
         }
@@ -950,11 +969,11 @@ export type Database = {
           itinerary_id?: string | null
           medical_request_id?: string | null
           patient_id?: string | null
-          selections?: Json
-          slots?: Json
+          selections?: NonNullable<Json>
+          slots?: NonNullable<Json>
           stage?: string
           token?: string
-          transcript?: Json
+          transcript?: NonNullable<Json>
           updated_at?: string
           visitor_name?: string | null
         }
@@ -1049,12 +1068,12 @@ export type Tables<
   DefaultSchemaTableNameOrOptions extends
     | keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
         DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -1078,11 +1097,11 @@ export type TablesInsert<
   DefaultSchemaTableNameOrOptions extends
     | keyof DefaultSchema["Tables"]
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -1103,11 +1122,11 @@ export type TablesUpdate<
   DefaultSchemaTableNameOrOptions extends
     | keyof DefaultSchema["Tables"]
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -1128,11 +1147,11 @@ export type Enums<
   DefaultSchemaEnumNameOrOptions extends
     | keyof DefaultSchema["Enums"]
     | { schema: keyof DatabaseWithoutInternals },
-  EnumName extends DefaultSchemaEnumNameOrOptions extends {
+  EnumName extends (DefaultSchemaEnumNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaEnumNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -1145,11 +1164,11 @@ export type CompositeTypes<
   PublicCompositeTypeNameOrOptions extends
     | keyof DefaultSchema["CompositeTypes"]
     | { schema: keyof DatabaseWithoutInternals },
-  CompositeTypeName extends PublicCompositeTypeNameOrOptions extends {
+  CompositeTypeName extends (PublicCompositeTypeNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
-    : never = never,
+    : never) = never,
 > = PublicCompositeTypeNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
